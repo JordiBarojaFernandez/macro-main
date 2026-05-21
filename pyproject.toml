@@ -1,4 +1,4 @@
-[build-system]
+git add pyproject.toml uv.lock[build-system]
 requires = ["setuptools>=68.2.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
@@ -89,4 +89,9 @@ filterwarnings = [
     "ignore:The default value of raise_error will change:PendingDeprecationWarning",
     # Ignore sklearn version mismatch when unpickling models
     "ignore:Trying to unpickle estimator.*:sklearn.exceptions.InconsistentVersionWarning",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
 ]
