@@ -493,6 +493,9 @@ class DefaultGoodsMarketClearer(GoodsMarketClearer):
         if self.remedy_rounding_errors:
             clean_rounding_errors(goods_market_participants=goods_market_participants)
 
+def safe_ratio(num, den):
+    return 1.0 if den == 0 else num / den
+
 
 class WaterBucketGoodsMarketClearer(GoodsMarketClearer):
     """Network flow-based market clearing implementation using the water bucket algorithm.
@@ -896,8 +899,10 @@ class WaterBucketGoodsMarketClearer(GoodsMarketClearer):
                     * aggr_real_supply.sum()
                     * additional_real_demand_by_country[country_name].sum()
                     / additional_real_demand.sum()
-                    * additional_real_demand_by_country[country_name][g]
-                    / additional_real_demand_by_country[country_name].sum()
+                    * safe_ratio(
+                        additional_real_demand_by_country[country_name][g],
+                        additional_real_demand_by_country[country_name].sum(),
+                    )
                 )
                 if country_supply == 0.0:
                     continue
